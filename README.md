@@ -1,7 +1,8 @@
 # leaf-al-platform
 
 Proof-of-concept active-learning (AL) MLOps platform for leaf-disease image
-classification (RoCoLe coffee and a Vietnamese durian dataset, FastViT backbone).
+classification (RoCoLe coffee and a Vietnamese durian dataset; DeiT-Tiny by
+default, any timm model works).
 AWS orchestrates and stores, a local RTX 5070 trains and scores, and a mobile app
 uploads images and downloads ONNX models.
 

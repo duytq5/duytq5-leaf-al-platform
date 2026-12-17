@@ -2,7 +2,7 @@
 
 configs/releases/{dataset}.yaml holds the dataset's current model:
 
-    model: durian-fastvit   # MLflow registered model name
+    model: durian-deit   # MLflow registered model name
     version: 3              # MLflow model version
 
 Merging a change to it runs the `release` workflow, which starts the
