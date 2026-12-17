@@ -9,15 +9,15 @@ IMAGENET_STD = (0.229, 0.224, 0.225)
 
 @register
 class TimmClassifier(TrainRecipe):
-    """An image classifier from timm (default FastViT T8, ImageNet weights)
+    """An image classifier from timm (default DeiT-Tiny, ImageNet weights)
     with a new head for the dataset's classes, trained with AdamW."""
 
     name = "timm_classifier"
 
     class Params(RecipeParams):
-        arch: str = "fastvit_t8"
+        arch: str = "deit_tiny_patch16_224"
         pretrained: bool = True  # ImageNet weights; ignored when base_model is set
-        input_size: int = Field(default=256, ge=32)
+        input_size: int = Field(default=224, ge=32)  # DeiT-Tiny takes 224 only
         epochs: int = Field(default=20, gt=0)
         batch_size: int = Field(default=64, gt=0)
         lr: float = Field(default=3e-4, gt=0)  # YAML reads 3e-4 as a string; coerced
@@ -29,7 +29,8 @@ class TimmClassifier(TrainRecipe):
         return self.params.arch
 
     def model_name(self, dataset: str) -> str:
-        # fastvit_t8 -> rocole-fastvit: one registered model per family.
+        # deit_tiny_patch16_224 -> rocole-deit, fastvit_t8 -> rocole-fastvit:
+        # one registered model per family.
         return f"{dataset}-{self.params.arch.split('_')[0]}"
 
     def preprocess(self) -> Preprocess:

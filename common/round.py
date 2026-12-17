@@ -23,7 +23,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 from common.types import DatasetName, WorkerImage
 
 # A registered MLflow model (to fine-tune from, or to score with): a version
-# or an alias, e.g. models:/rocole-fastvit/3 or models:/rocole-fastvit@champion.
+# or an alias, e.g. models:/rocole-deit/3 or models:/rocole-deit@champion.
 BaseModelUri = Annotated[
     str,
     StringConstraints(

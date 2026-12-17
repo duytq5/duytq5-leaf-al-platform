@@ -75,3 +75,28 @@ class ClassBalanced(Strategy):
             raise ValueError(f"class_counts has {counts.shape[0]} classes, probs has {num_classes}")
         freq = (counts + 1) / (counts.sum() + num_classes)
         return top_k(pool, _entropy(probs) * (probs / freq).sum(axis=1), k)
+
+
+@register("h_times_ce")
+class HTimesCE(Strategy):
+    """Entropy times the cross-entropy between p(.|x) and the labeled class ratio.
+
+    r(y)     = (n_y + 1) / (N + C)            Laplace-smoothed labeled class ratio
+    score(x) = H(p(.|x)) * CE(p(.|x), r) = H(x) * -sum_y p(y|x) log r(y)
+
+    The thesis method (eq. 2.24): uncertain images whose probability mass lies on
+    classes that are rare in the labeled set come first. No parameters to tune.
+    """
+
+    description = "Entropy x cross-entropy to the labeled class ratio (H x CE)."
+    requires = frozenset({"probs"})
+
+    def select(self, pool: PoolData, labeled: LabeledStats, k: int) -> list[str]:
+        probs = _require_probs(pool)
+        num_classes = probs.shape[1]
+        counts = labeled.class_counts
+        if counts.shape != (num_classes,):
+            raise ValueError(f"class_counts has {counts.shape[0]} classes, probs has {num_classes}")
+        ratio = (counts + 1) / (counts.sum() + num_classes)
+        ce = -(probs * np.log(ratio)).sum(axis=1)
+        return top_k(pool, _entropy(probs) * ce, k)

@@ -8,11 +8,11 @@ dataset: rocole
 # existing model and trains nothing (training runs later on its own). With
 # strategy random it needs no model at all: k random unlabeled images go
 # straight to Label Studio, no worker involved.
-# model: models:/rocole-fastvit@champion  # only without train; default: newest model
+# model: models:/rocole-deit@champion  # only without train; default: newest model
 train:
   recipe: timm_classifier
   params: {epochs: 20}
-  # base_model: models:/rocole-fastvit@champion  # fine-tune from a registered model
+  # base_model: models:/rocole-deit@champion  # fine-tune from a registered model
 selection:
   strategy: random
   params: {}  # selection

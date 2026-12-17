@@ -17,7 +17,8 @@ from recipes import RecipeParams, TrainRecipe, describe_recipes, get_recipe, reg
 def test_default_recipe_is_registered():
     recipe = get_recipe("timm_classifier", {})
     assert recipe.name == "timm_classifier"
-    assert recipe.params.arch == "fastvit_t8"
+    assert recipe.params.arch == "deit_tiny_patch16_224"
+    assert recipe.preprocess().input_size == (224, 224)  # DeiT has a fixed 224 input
 
 
 def test_params_are_validated_and_typos_fail():
@@ -85,7 +86,7 @@ def test_recipe_contract():
 
 
 def test_registered_model_name():
-    assert get_recipe("timm_classifier", {}).model_name("rocole") == "rocole-fastvit"
+    assert get_recipe("timm_classifier", {}).model_name("rocole") == "rocole-deit"
     assert get_recipe("timm_classifier", {"arch": "convnext_tiny"}).model_name("durian") == (
         "durian-convnext"
     )

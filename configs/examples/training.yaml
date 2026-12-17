@@ -8,4 +8,4 @@ dataset: rocole
 train:
   recipe: timm_classifier
   params: {epochs: 20}
-  # base_model: models:/rocole-fastvit@champion  # fine-tune from a registered model
+  # base_model: models:/rocole-deit@champion  # fine-tune from a registered model
