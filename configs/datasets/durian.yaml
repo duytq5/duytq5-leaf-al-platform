@@ -1,0 +1,22 @@
+# Durian leaves. The platform holds no durian images yet: the first model is
+# registered from the thesis model survey, so this file gives the class list and
+# lets the operations repo release it. Seed images later with:
+#   uv run al seed configs/datasets/durian.yaml <image-dir>
+# The class order is the model's output order; never reorder it.
+name: durian
+crop: durian  # a code from configs/crops.yaml
+display_name: Lá sầu riêng
+description: Durian leaf images (Mendeley Data pxzvksbwnj)
+classes:
+  - {code: durian___algal, display_name: Algal leaf spot}
+  - {code: durian___blight, display_name: Leaf blight}
+  - {code: durian___colletotrichum, display_name: Colletotrichum}
+  - {code: durian___healthy, display_name: Healthy}
+  - {code: durian___phomopsis, display_name: Phomopsis}
+  - {code: durian___rhizoctonia, display_name: Rhizoctonia}
+# Used only when images are seeded.
+split:
+  val: 0.15
+  test: 0.15
+  seed: 42
+  initial_labeled: 0.1
